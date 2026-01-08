@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>おみくじ</title>
+  <style>
+    body { font-family: system-ui, sans-serif; text-align: center; padding: 40px; }
+    button { font-size: 22px; padding: 12px 18px; border-radius: 10px; cursor: pointer; }
+    #result { margin-top: 28px; font-size: 34px; font-weight: 700; }
+    #msg { margin-top: 12px; font-size: 18px; line-height: 1.6; }
+    .card { max-width: 520px; margin: 0 auto; padding: 24px; border: 1px solid #ddd; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎍 おみくじ 🎍</h1>
+    <button id="draw">引く！</button>
+
+    <div id="result">—</div>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const omikuji = [
+      { name: "大吉", msg: "今日は追い風。迷ったら前へ！" },
+      { name: "中吉", msg: "コツコツが勝ち。小さな積み重ねが効く日。" },
+      { name: "小吉", msg: "穏やかな日。無理せず整えると◎" },
+      { name: "吉",   msg: "ほどほどに良い日。身近な人を大切に。" },
+      { name: "末吉", msg: "焦らず待つと道が開く。タイミング重視。" },
+      { name: "凶",   msg: "慎重に。今日は守りが強いほど良い。" }
+    ];
+
+    document.getElementById("draw").addEventListener("click", () => {
+      const pick = omikuji[Math.floor(Math.random() * omikuji.length)];
+      document.getElementById("result").textContent = pick.name;
+      document.getElementById("msg").textContent = pick.msg;
+    });
+  </script>
+</body>
+</html>
